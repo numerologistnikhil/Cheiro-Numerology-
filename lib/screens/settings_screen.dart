@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../core/app_settings.dart';
 import '../core/app_lock.dart';
 import '../core/app_sound.dart';
@@ -52,6 +54,37 @@ class SettingsScreen extends StatelessWidget {
         onTap: onTap,
       ),
     );
+  }
+
+  Future<void> _deleteAll(BuildContext context, AppSettings s) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(s.t(const L('Delete all my data?', 'मेरा सारा डेटा हटाएँ?'))),
+        content: Text(s.t(const L(
+            'This removes your profile, saved clients, settings and report credits from this phone. It cannot be undone.',
+            'इससे आपकी प्रोफ़ाइल, सेव किए क्लाइंट, सेटिंग और रिपोर्ट क्रेडिट इस फ़ोन से हट जाएँगे। यह वापस नहीं हो सकता।'))),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(c).pop(false),
+              child: Text(s.t(const L('Cancel', 'रद्द करें')))),
+          TextButton(
+              onPressed: () => Navigator.of(c).pop(true),
+              child: Text(s.t(const L('Delete', 'हटाएँ')))),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.clear();
+      await const FlutterSecureStorage().deleteAll();
+    } catch (_) {}
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(s.t(const L(
+            'All data deleted. Please close and open the app again.',
+            'सारा डेटा हट गया। कृपया ऐप बंद करके फिर खोलें।')))));
   }
 
   @override
@@ -282,6 +315,23 @@ class SettingsScreen extends StatelessWidget {
               'Try Ank Dhara, a simple numerology app in English and Hindi.',
               'अंक धारा आज़माइए, हिन्दी और अंग्रेज़ी में एक आसान अंक-ज्योतिष ऐप।',
             ))),
+          ),
+          _title(s.t(const L('PRIVACY AND LEGAL', 'गोपनीयता और कानूनी'))),
+          _tile(
+            Icons.delete_outline,
+            s.t(const L('Delete all my data', 'मेरा सारा डेटा हटाएँ')),
+            s.t(const L('Removes everything saved on this phone',
+                'इस फ़ोन पर सेव सब कुछ हटाता है')),
+            () => _deleteAll(context, s),
+          ),
+          const SizedBox(height: 10),
+          _tile(
+            Icons.description_outlined,
+            s.t(const L('Open-source licences', 'ओपन-सोर्स लाइसेंस')),
+            s.t(const L('Libraries used in this app',
+                'इस ऐप में इस्तेमाल हुई लाइब्रेरी')),
+            () => showLicensePage(
+                context: context, applicationName: 'Ank Dhara'),
           ),
           _title(s.t(const L('ABOUT', 'जानकारी'))),
           _box(
