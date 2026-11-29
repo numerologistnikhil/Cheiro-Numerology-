@@ -8,6 +8,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../core/app_settings.dart';
 import '../core/cheiro_timing.dart';
+import '../core/report_lang.dart';
+import '../core/report_options.dart';
 import '../core/story_report.dart';
 import '../core/translations.dart';
 import '../core/user_profile.dart';
@@ -189,14 +191,14 @@ class _SelfTestScreenState extends State<SelfTestScreen> {
 
       if (withPdf) {
         final dir = await getTemporaryDirectory();
-        Future<String?> pdf(String label, bool hi, int years) async {
+        Future<String?> pdf(String label, bool hi, int years,
+            [String lang = '']) async {
           final sw = Stopwatch()..start();
           final doc = await StoryReport.build(
             name: 'Test Person',
             dob: DateTime(1988, 4, 6),
             mobile: '9876543210',
-            hindi: hi,
-            years: years,
+            options: ReportOptions(hindi: hi, lang: lang, years: years),
             limitSeconds: 300,
           );
           final bytes = await doc.save();
@@ -218,6 +220,10 @@ class _SelfTestScreenState extends State<SelfTestScreen> {
         await _step('PDF English, 5 years', () => pdf('english_5y', false, 5));
         await _step('PDF Hindi, 5 years', () => pdf('hindi_5y', true, 5));
         await _step('PDF Hindi, 10 years', () => pdf('hindi_10y', true, 10));
+        for (final c in ReportLang.codes) {
+          await _step('PDF ${ReportLang.names[c]}, 3 years',
+              () => pdf('${c}_3y', false, 3, c));
+        }
       }
 
       // Every screen, in English and in Hindi.

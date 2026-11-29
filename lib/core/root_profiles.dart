@@ -1,3 +1,4 @@
+import 'report_lang.dart';
 /// Deep profiles for root numbers 1-9 (English + Hindi).
 ///
 /// These are tendencies, not guarantees. Gemstone and colour notes are
@@ -6,7 +7,7 @@ class L {
   final String en;
   final String hi;
   const L(this.en, this.hi);
-  String t(bool hindi) => hindi ? hi : en;
+  String t(bool hindi) => hindi ? hi : ReportLang.pick(en);
 }
 
 class RootProfile {

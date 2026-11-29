@@ -184,17 +184,34 @@ class _ReportOptionsScreenState extends State<ReportOptionsScreen> {
           'चुनिए कि आपकी छपी हुई रिपोर्ट कैसी दिखे। ये चुनाव इस फ़ोन में सेव रहते हैं और बदलने तक हर रिपोर्ट में लगते हैं।',
         )),
         SectionLabel(s('Report language', 'रिपोर्ट की भाषा')),
-        SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment<bool>(value: false, label: Text('English')),
-              ButtonSegment<bool>(value: true, label: Text('हिन्दी')),
-            ],
-            selected: {_o.hindi},
-            onSelectionChanged: (v) => setState(() => _o = _o.copyWith(hindi: v.first)),
-          ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final e in const <MapEntry<String, String>>[
+              MapEntry('en', 'English'),
+              MapEntry('hi', 'हिन्दी'),
+              MapEntry('es', 'Español'),
+              MapEntry('fr', 'Français'),
+              MapEntry('pt', 'Português'),
+              MapEntry('de', 'Deutsch'),
+              MapEntry('id', 'Bahasa Indonesia'),
+            ])
+              ChoiceChip(
+                label: Text(e.value),
+                selected: _o.code == e.key,
+                onSelected: (_) => setState(() => _o = _o.copyWith(
+                      hindi: e.key == 'hi',
+                      lang: (e.key == 'en' || e.key == 'hi') ? '' : e.key,
+                    )),
+              ),
+          ],
         ),
+        if (_o.lang.isNotEmpty)
+          Note(s(
+            'Beta: headings, cover, details, notice and summary pages are in this language. The long detailed texts are still in English and will be translated step by step.',
+            'बीटा: हेडिंग, कवर, विवरण, सूचना और सारांश के पन्ने इस भाषा में हैं। लंबे विस्तृत पाठ अभी अंग्रेज़ी में हैं और धीरे-धीरे अनुवादित होंगे।',
+          )),
         SectionLabel(s('Future years in the report', 'रिपोर्ट में आगे के साल')),
         Row(
           children: [

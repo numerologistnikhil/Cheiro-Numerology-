@@ -35,6 +35,7 @@ import 'cheiro_source.dart';
 import 'signature_image.dart' show SignatureStore;
 import 'signature_reading.dart';
 import 'report_border.dart';
+import 'report_lang.dart';
 import 'report_options.dart';
 import 'report_pages.dart';
 import 'report_summary.dart';
@@ -126,7 +127,8 @@ class StoryReport {
     if (n < 1) n = 1;
     if (n > 50) n = 50;
     if (lite > 0 && n > 10) n = 10;
-    return (StoryReport._(base.copyWith(years: n), sample)
+    ReportLang.code = base.hindi || base.lang.isEmpty ? 'en' : base.lang;
+    final report = (StoryReport._(base.copyWith(years: n), sample)
           ..chosenName = chosenName
           ..house = house
           ..vehicle = vehicle
@@ -134,8 +136,10 @@ class StoryReport {
           ..lite = lite
           .._deadline = limitSeconds > 0
               ? DateTime.now().add(Duration(seconds: limitSeconds))
-              : null)
-        ._build(name, dob, mobile, logo);
+              : null);
+    return report
+        ._build(name, dob, mobile, logo)
+        .whenComplete(() => ReportLang.code = 'en');
   }
 
   /// Opens the print / save-as-PDF sheet.
@@ -1151,7 +1155,11 @@ class StoryReport {
         MapEntry(ReportPages.labelMobileNo.t(h),
             '${mobileResult.total}  (${mobileResult.root})'),
       MapEntry(ReportPages.labelLang.t(h),
-          h ? ReportPages.langHindi.t(h) : ReportPages.langEnglish.t(h)),
+          h
+              ? ReportPages.langHindi.t(h)
+              : (opts.lang.isNotEmpty
+                  ? (ReportLang.names[opts.lang] ?? ReportPages.langEnglish.t(h))
+                  : ReportPages.langEnglish.t(h))),
       MapEntry(ReportPages.labelYears.t(h),
           opts.byAge ? '${opts.ageFrom} - ${opts.ageFrom + opts.years - 1} (${h ? 'आयु' : 'age'})' : '${opts.years}'),
       MapEntry(ReportPages.labelDate.t(h), _date(now)),

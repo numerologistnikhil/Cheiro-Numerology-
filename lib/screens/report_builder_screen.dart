@@ -77,7 +77,7 @@ class _ReportBuilderScreenState extends State<ReportBuilderScreen> {
     final b = _opts.border.nameEn;
     final c = _opts.blackWhite ? 'Black & white' : _opts.palette.nameEn;
     final f = _opts.hasFooter ? 'footer set' : 'no footer line';
-    return '${_opts.hindi ? 'Hindi' : 'English'}  |  ${_opts.byAge ? 'age ${_opts.ageFrom}-${_opts.ageTo}' : '${_opts.years} years'}  |  '
+    return '${_opts.hindi ? 'Hindi' : (_opts.lang.isEmpty ? 'English' : _opts.lang.toUpperCase())}  |  ${_opts.byAge ? 'age ${_opts.ageFrom}-${_opts.ageTo}' : '${_opts.years} years'}  |  '
         '$c  |  $b  |  $f';
   }
 

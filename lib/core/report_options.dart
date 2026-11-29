@@ -70,6 +70,9 @@ class ReportOptions {
 
   // ---------- Choices ----------
   final bool hindi;
+
+  /// Another report language ('es', 'fr', 'pt', 'de', 'id'); '' = none.
+  final String lang;
   final int borderId;
   final int paletteId;
   final bool blackWhite;
@@ -86,6 +89,7 @@ class ReportOptions {
 
   const ReportOptions({
     this.hindi = false,
+    this.lang = '',
     this.borderId = 3,
     this.paletteId = 0,
     this.blackWhite = false,
@@ -103,6 +107,9 @@ class ReportOptions {
     final t = s.replaceAll(RegExp(r'\s+'), ' ').trim();
     return t.length > maxFooterChars ? t.substring(0, maxFooterChars) : t;
   }
+
+  /// 'hi', 'en' or the other language code.
+  String get code => hindi ? 'hi' : (lang.isEmpty ? 'en' : lang);
 
   BorderStyleOption get border =>
       borders.firstWhere((b) => b.id == borderId, orElse: () => borders[3]);
@@ -126,6 +133,7 @@ class ReportOptions {
 
   ReportOptions copyWith({
     bool? hindi,
+    String? lang,
     int? borderId,
     int? paletteId,
     bool? blackWhite,
@@ -138,6 +146,7 @@ class ReportOptions {
   }) {
     return ReportOptions(
       hindi: hindi ?? this.hindi,
+      lang: lang ?? this.lang,
       borderId: borderId ?? this.borderId,
       paletteId: paletteId ?? this.paletteId,
       blackWhite: blackWhite ?? this.blackWhite,
@@ -152,6 +161,7 @@ class ReportOptions {
 
   Map<String, dynamic> toJson() => {
         'hindi': hindi,
+        'lang': lang,
         'borderId': borderId,
         'paletteId': paletteId,
         'blackWhite': blackWhite,
@@ -165,6 +175,7 @@ class ReportOptions {
 
   factory ReportOptions.fromJson(Map<String, dynamic> j) => ReportOptions(
         hindi: j['hindi'] == true,
+        lang: (j['lang'] as String?) ?? '',
         borderId: (j['borderId'] as int?) ?? 3,
         paletteId: (j['paletteId'] as int?) ?? 0,
         blackWhite: j['blackWhite'] == true,

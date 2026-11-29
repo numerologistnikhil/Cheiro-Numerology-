@@ -1,11 +1,13 @@
 // Ank Dhara - fixed pages of the PDF report (English + Hindi)
 // Pure Dart. Disclaimer, precautions, how to read, customer page labels.
 
+import 'report_lang.dart';
+
 class PBi {
   final String en;
   final String hi;
   const PBi(this.en, this.hi);
-  String t(bool hindi) => hindi ? hi : en;
+  String t(bool hindi) => hindi ? hi : ReportLang.pick(en);
 }
 
 class Sec {
