@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import '../lib/core/report_lang.dart';
+import '../lib/core/report_lang_es.dart';
 import '../lib/core/report_options.dart';
 import '../lib/core/report_pages.dart';
 import '../lib/core/story_report.dart';
@@ -39,6 +40,19 @@ void main() {
       expect(String.fromCharCodes(bytes.sublist(0, 4)), '%PDF', reason: c);
       expect(ReportLang.code, 'en', reason: 'code must go back to en');
     }
+  });
+
+  test('Spanish long texts only use letters the PDF can print', () {
+    expect(ReportLangEs.table.length > 900, true);
+    for (final e in ReportLangEs.table.entries) {
+      expect(e.value.trim().isNotEmpty, true, reason: e.key);
+      for (final c in e.value.runes) {
+        expect(c <= 0xFF, true, reason: e.value);
+      }
+    }
+    ReportLang.code = 'es';
+    expect(ReportLang.pick('The Leader'), 'El Líder');
+    ReportLang.code = 'en';
   });
 
   test('options remember the language', () {

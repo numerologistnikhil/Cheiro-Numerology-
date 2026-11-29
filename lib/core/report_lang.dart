@@ -1,3 +1,5 @@
+import 'report_lang_es.dart';
+
 /// Report texts in more languages (step 1: cover, details, notice pages,
 /// how to read, summary page and Lo Shu labels). Any text with no entry here
 /// stays in English inside the report. Letters used are all Latin, so the PDF
@@ -26,6 +28,10 @@ class ReportLang {
     if (code == 'en') return en;
     final i = codes.indexOf(code);
     if (i < 0) return en;
+    if (code == 'es') {
+      final e = ReportLangEs.table[en];
+      if (e != null) return e;
+    }
     final row = table[en];
     if (row == null || i >= row.length) return en;
     final t = row[i];
