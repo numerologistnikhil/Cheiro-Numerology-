@@ -30,6 +30,7 @@ import 'voice_answers.dart' show VoiceAnswers;
 import 'pricing.dart';
 import 'profession_guide.dart';
 import 'pythagorean.dart';
+import 'year_deep.dart';
 import 'year_month_blend.dart';
 import 'cheiro_source.dart';
 import 'signature_image.dart' show SignatureStore;
@@ -1953,6 +1954,41 @@ class StoryReport {
         MapEntry(ReportText.doLabel.t(h), ys.doThis.t(h)),
         MapEntry(ReportText.takeCareLabel.t(h), ys.avoid.t(h)),
       ]));
+      }
+      final deep = YearDeep.of(py);
+      if (deep != null && !young && !compact && (!sample || y == first)) {
+        w.add(await _box('$y  -  ${YearDeep.boxTitle.t(h)}', deep.story2.t(h)));
+        w.add(await _box(YearDeep.quartersTitle.t(h),
+            deep.quarters.map((q) => q.t(h)).join('\n\n')));
+        for (final pair in [
+          [
+            MapEntry(ReportText.careerTitle.t(h), deep.career.t(h)),
+            MapEntry(ReportText.moneyTitle.t(h), deep.money.t(h)),
+          ],
+          [
+            MapEntry(ReportText.loveTitle.t(h), deep.love.t(h)),
+            MapEntry(ReportPages.familyLabel.t(h), deep.family.t(h)),
+          ],
+          [
+            MapEntry(ReportPages.healthLabel.t(h), deep.health.t(h)),
+            MapEntry(YearDeep.growthLabel.t(h), deep.growth.t(h)),
+          ],
+        ]) {
+          w.add(await _facts(pair));
+        }
+        w.add(await _facts([
+          MapEntry(ReportText.doLabel.t(h),
+              deep.dos.map((d) => '- ${d.t(h)}').join('\n')),
+        ]));
+        w.add(await _facts([
+          MapEntry(ReportText.takeCareLabel.t(h),
+              deep.avoids.map((d) => '- ${d.t(h)}').join('\n')),
+        ]));
+        w.add(await _facts([
+          MapEntry(YearDeep.asksLabel.t(h),
+              deep.asks.map((d) => '- ${d.t(h)}').join('\n')),
+        ]));
+        w.add(await _p(YearDeep.note.t(h)));
       }
       if (y >= first + 2 && !sample) {
         // Later years: a short 12-month view only (no repeated long texts).
