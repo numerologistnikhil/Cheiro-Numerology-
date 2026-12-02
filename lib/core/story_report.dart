@@ -492,6 +492,23 @@ class StoryReport {
   }) async {
     final kids = <pw.Widget>[];
     for (final r in rows) {
+      if (hindi) {
+        // Hindi: label on its own line, text below it, so they never touch.
+        kids.add(
+          pw.Padding(
+            padding: const pw.EdgeInsets.symmetric(vertical: 3),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                await _text(r.key, bold: true, size: size, width: _boxWidth),
+                pw.SizedBox(height: 1),
+                await _text(r.value, size: size, width: _boxWidth),
+              ],
+            ),
+          ),
+        );
+        continue;
+      }
       kids.add(
         pw.Padding(
           padding: const pw.EdgeInsets.symmetric(vertical: 2.5),
