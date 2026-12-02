@@ -13,6 +13,7 @@ import 'business_screen.dart';
 import 'client_vault_screen.dart';
 import 'compatibility_screen.dart';
 import 'daily_lucky_screen.dart';
+import 'mood_diary_screen.dart';
 import 'date_selection_screen.dart';
 import 'extras_screens.dart';
 import 'home_screen.dart';
@@ -116,6 +117,8 @@ const _steps = <_Step>[
           L('Year, month, day', 'वर्ष, महीना, दिन'), Icons.schedule),
       _F('daily', L('Today', 'आज का दिन'),
           L('Lucky number, colour', 'शुभ अंक, रंग'), Icons.wb_sunny_outlined),
+      _F('diary', L('Mood Diary', 'मूड डायरी'),
+          L('Note how you feel', 'रोज़ का हाल लिखिए'), Icons.edit_note),
       _F('dates', L('Good Dates', 'शुभ तारीख़ें'),
           L('Pick a lucky day', 'शुभ दिन चुनिए'), Icons.event_available_outlined),
       _F('baby', L('Baby Names', 'बच्चे का नाम'),
@@ -230,6 +233,9 @@ class _PremiumHomeState extends State<PremiumHome> {
         break;
       case 'daily':
         _go(const DailyLuckyScreen());
+        break;
+      case 'diary':
+        _go(const MoodDiaryScreen());
         break;
       case 'dates':
         _go(const DateSelectionScreen());
