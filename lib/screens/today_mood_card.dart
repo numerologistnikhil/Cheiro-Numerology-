@@ -1,7 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../core/app_settings.dart';
 import '../core/cheiro_timing.dart';
+import '../core/mood_share_card.dart';
 import '../core/root_profiles.dart' show L;
 import '../core/user_profile.dart';
 import '../core/voice_answers.dart';
@@ -28,6 +33,36 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
   void initState() {
     super.initState();
     UserProfile.instance.ensureLoaded();
+  }
+
+  Future<void> _share(AppSettings s, DateTime today, int root, String mood,
+      String tone) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final hi = s.hindi;
+      final bytes = await MoodShareCard.png(
+        title: s.t(const L("Today's mood", 'आज का मूड')),
+        date: _dayName(today, hi),
+        root: root,
+        mood: mood,
+        tone: tone,
+        footer: s.t(const L(
+            'A mood guide for planning, not a prediction of events. Made with Ank Dhara.',
+            'योजना के लिए मूड-गाइड, घटनाओं की भविष्यवाणी नहीं। अंक धारा से बना।')),
+        hindi: hi,
+      );
+      if (bytes == null) throw Exception('no picture');
+      final dir = await getTemporaryDirectory();
+      final f = File('${dir.path}/ankdhara_mood.png');
+      await f.writeAsBytes(bytes, flush: true);
+      await Share.shareXFiles([XFile(f.path, mimeType: 'image/png')],
+          text: s.t(const L("My mood today, from Ank Dhara",
+              'अंक धारा से मेरा आज का मूड')));
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(
+          content: Text(s.t(const L('Could not make the picture. Please try again.',
+              'तस्वीर नहीं बन सकी। कृपया फिर कोशिश करें।')))));
+    }
   }
 
   String _dayName(DateTime d, bool hi) =>
@@ -99,6 +134,12 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
                               fontWeight: FontWeight.w800,
                               color: Color(0xFF5A430F)),
                         ),
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: s.t(const L('Share', 'शेयर')),
+                        icon: const Icon(Icons.ios_share, size: 20),
+                        onPressed: () => _share(s, today, p.root, moodName, tone),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(

@@ -1,5 +1,6 @@
 import 'numerology_tools.dart';
 import 'report_pages.dart' show PBi;
+import 'report_lang.dart';
 
 /// A short line that joins the personal year with the personal month, so each
 /// of the 81 combinations (year 1-9 with month 1-9) reads differently.
@@ -63,7 +64,7 @@ class YearMonthBlend {
     final m = monthPart[month] ?? monthPart[1]!;
     final r = relationPart(year, month);
     return PBi(
-      '${y.en}, ${m.en}. ${r.en}',
+      '${ReportLang.pick(y.en)}, ${ReportLang.pick(m.en)}. ${ReportLang.pick(r.en)}',
       '${y.hi}, ${m.hi}। ${r.hi}',
     );
   }

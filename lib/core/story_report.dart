@@ -1034,7 +1034,7 @@ class StoryReport {
     final gold = PdfColor.fromInt(_goldI);
     final kids = <pw.Widget>[];
     kids.add(await _text(
-      h ? ReportPages.coverKicker.hi : _spaced(ReportPages.coverKicker.en),
+      h ? ReportPages.coverKicker.hi : _spaced(ReportPages.coverKicker.t(false)),
       size: 10.5,
       bold: true,
       color: _goldI,

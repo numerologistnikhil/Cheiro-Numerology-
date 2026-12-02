@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../core/app_settings.dart';
 import '../core/cheiro_timing.dart';
+import '../core/mood_share_card.dart';
 import '../core/report_lang.dart';
 import '../core/report_options.dart';
 import '../core/story_report.dart';
@@ -220,6 +221,27 @@ class _SelfTestScreenState extends State<SelfTestScreen> {
         await _step('PDF English, 5 years', () => pdf('english_5y', false, 5));
         await _step('PDF Hindi, 5 years', () => pdf('hindi_5y', true, 5));
         await _step('PDF Hindi, 10 years', () => pdf('hindi_10y', true, 10));
+        for (final hi in [false, true]) {
+          await _step('Share card picture ${hi ? 'Hindi' : 'English'}', () async {
+            final b = await MoodShareCard.png(
+              title: hi ? 'आज का मूड' : "Today's mood",
+              date: 'Mon 30/11',
+              root: 7,
+              mood: hi ? 'अनुकूल' : 'Favourable',
+              tone: hi
+                  ? 'शांत मन से सोचने और पढ़ने के लिए अच्छा समय।'
+                  : 'A calm day for thinking, reading and planning.',
+              footer: 'Ank Dhara',
+              hindi: hi,
+            );
+            if (b == null || b.length < 20000) return 'Picture too small or empty';
+            if (b[1] != 0x50 || b[2] != 0x4E || b[3] != 0x47) return 'Not a PNG';
+            final f = File('${dir.path}/selftest_mood_card_${hi ? 'hi' : 'en'}.png');
+            await f.writeAsBytes(b, flush: true);
+            _files.add(f.path);
+            return null;
+          });
+        }
         for (final c in ReportLang.codes) {
           await _step('PDF ${ReportLang.names[c]}, 3 years',
               () => pdf('${c}_3y', false, 3, c));
