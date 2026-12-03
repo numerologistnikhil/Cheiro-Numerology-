@@ -68,6 +68,58 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
   String _dayName(DateTime d, bool hi) =>
       '${hi ? _daysHi[d.weekday - 1] : _daysEn[d.weekday - 1]} ${d.day}/${d.month}';
 
+  Future<void> _pickDob(BuildContext context) async {
+    final now = DateTime.now();
+    final d = await showDatePicker(
+      context: context,
+      initialDate: DateTime(now.year - 30, 1, 1),
+      firstDate: DateTime(1900),
+      lastDate: now,
+    );
+    if (d == null) return;
+    final u = UserProfile.instance;
+    await u.save(name: u.name, dob: d, mobile: u.mobile);
+  }
+
+  /// First-time card: one tap to get the numbers and the mood of today.
+  Widget _welcome(BuildContext context, AppSettings s) {
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFBF0),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFE7D6A8)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            s.t(const L('Know your numbers in 10 seconds', '10 सेकंड में अपने अंक जानिए')),
+            style: const TextStyle(
+                fontFamily: 'serif',
+                fontSize: 16.5,
+                fontWeight: FontWeight.w800,
+                color: Color(0xFF5A430F)),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            s.t(const L(
+                'Pick your date of birth. You get your Mulank, Bhagyank and the mood of today. Free, and it stays on this phone.',
+                'अपनी जन्म तारीख़ चुनिए। आपको मूलांक, भाग्यांक और आज का मूड मिलेगा। मुफ़्त, और सिर्फ़ इसी फ़ोन में रहता है।')),
+            style: const TextStyle(fontSize: 13.5, height: 1.4),
+          ),
+          const SizedBox(height: 10),
+          FilledButton.icon(
+            onPressed: () => _pickDob(context),
+            icon: const Icon(Icons.cake_outlined),
+            label: Text(s.t(const L('Pick my date of birth', 'मेरी जन्म तारीख़ चुनिए'))),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = AppLang.of(context);
@@ -75,7 +127,7 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
       animation: UserProfile.instance,
       builder: (context, _) {
         final dob = UserProfile.instance.dob;
-        if (dob == null) return const SizedBox.shrink();
+        if (dob == null) return _welcome(context, s);
         final hi = s.hindi;
         final now = DateTime.now();
         final today = DateTime(now.year, now.month, now.day);
@@ -156,6 +208,14 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
                   ),
                   const SizedBox(height: 6),
                   Text(tone, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+                  const SizedBox(height: 6),
+                  Text(
+                    '${s.t(const L('Mulank', 'मूलांक'))} $m   ·   ${s.t(const L('Bhagyank', 'भाग्यांक'))} $b',
+                    style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF5A430F)),
+                  ),
                   const SizedBox(height: 8),
                   Text(
                     s.t(const L('This week', 'इस हफ़्ते')),
