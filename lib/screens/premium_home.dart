@@ -13,6 +13,7 @@ import 'business_screen.dart';
 import 'client_vault_screen.dart';
 import 'compatibility_screen.dart';
 import 'daily_lucky_screen.dart';
+import 'ank_rashifal_screen.dart';
 import 'mood_diary_screen.dart';
 import 'date_selection_screen.dart';
 import 'extras_screens.dart';
@@ -115,6 +116,8 @@ const _steps = <_Step>[
           L('10 years and more', '10 साल या ज़्यादा'), Icons.calendar_month),
       _F('timing', L('Cheiro Timing', 'कीरो टाइमिंग'),
           L('Year, month, day', 'वर्ष, महीना, दिन'), Icons.schedule),
+      _F('rashifal', L('Daily Ank Rashifal', 'रोज़ का अंक राशिफल'),
+          L('Work, money, love, health', 'काम, पैसा, रिश्ते, सेहत'), Icons.auto_awesome),
       _F('daily', L('Today', 'आज का दिन'),
           L('Lucky number, colour', 'शुभ अंक, रंग'), Icons.wb_sunny_outlined),
       _F('diary', L('Mood Diary', 'मूड डायरी'),
@@ -230,6 +233,9 @@ class _PremiumHomeState extends State<PremiumHome> {
         break;
       case 'predictions':
         _go(const PredictionsScreen());
+        break;
+      case 'rashifal':
+        _go(const AnkRashifalScreen());
         break;
       case 'daily':
         _go(const DailyLuckyScreen());
