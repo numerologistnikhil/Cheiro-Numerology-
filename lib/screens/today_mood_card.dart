@@ -97,7 +97,8 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
           Text(
             s.t(const L('Know your numbers in 10 seconds', '10 सेकंड में अपने अंक जानिए')),
             style: const TextStyle(
-                fontFamily: 'serif',
+                fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
                 fontSize: 16.5,
                 fontWeight: FontWeight.w800,
                 color: Color(0xFF5A430F)),
@@ -181,7 +182,8 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
                         child: Text(
                           s.t(const L("Today's mood", 'आज का मूड')),
                           style: const TextStyle(
-                              fontFamily: 'serif',
+                              fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
                               fontSize: 16.5,
                               fontWeight: FontWeight.w800,
                               color: Color(0xFF5A430F)),

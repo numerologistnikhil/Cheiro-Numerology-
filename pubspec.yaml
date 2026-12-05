@@ -35,6 +35,13 @@ flutter:
   assets:
     - assets/images/
   fonts:
+    - family: Crimson
+      fonts:
+        - asset: assets/fonts/CrimsonText-Regular.ttf
+        - asset: assets/fonts/CrimsonText-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/CrimsonText-Bold.ttf
+          weight: 700
     - family: NotoDeva
       fonts:
         - asset: assets/fonts/NotoDeva-Regular.ttf

@@ -361,8 +361,9 @@ class _PremiumHomeState extends State<PremiumHome> {
                   children: [
                     Text(s.hindi ? 'अंक धारा' : 'Ank Dhara',
                         style: const TextStyle(
-                            fontFamily: 'serif',
-                            fontSize: 22,
+                            fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
+                            fontSize: 26,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0.5,
                             color: _Gold.goldDark)),
@@ -506,7 +507,8 @@ class _PremiumHomeState extends State<PremiumHome> {
                       Text(
                         s.t(const L('Your PDF report', 'आपकी PDF रिपोर्ट')),
                         style: const TextStyle(
-                            fontFamily: 'serif',
+                            fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
                             color: Colors.white,
                             fontSize: 16.5,
                             fontWeight: FontWeight.w800),
@@ -573,7 +575,8 @@ class _PremiumHomeState extends State<PremiumHome> {
                     children: [
                       Text(s.t(step.title),
                           style: const TextStyle(
-                              fontFamily: 'serif',
+                              fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
                               fontSize: 18,
                               fontWeight: FontWeight.w900,
                               color: _Gold.ink)),

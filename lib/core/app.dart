@@ -50,17 +50,20 @@ class CheiroApp extends StatelessWidget {
         )
         .copyWith(
           headlineMedium: base.textTheme.headlineMedium?.copyWith(
-            fontFamily: 'serif',
+            fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
             fontWeight: FontWeight.w700,
             color: AnkdharaColors.ink,
           ),
           headlineSmall: base.textTheme.headlineSmall?.copyWith(
-            fontFamily: 'serif',
+            fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
             fontWeight: FontWeight.w700,
             color: AnkdharaColors.ink,
           ),
           titleLarge: base.textTheme.titleLarge?.copyWith(
-            fontFamily: 'serif',
+            fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
             fontWeight: FontWeight.w600,
             color: AnkdharaColors.ink,
           ),
@@ -92,14 +95,16 @@ class CheiroApp extends StatelessWidget {
             elevation: 0,
             centerTitle: true,
             titleTextStyle: const TextStyle(
-              fontFamily: 'serif',
+              fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
               fontSize: 20,
               fontWeight: FontWeight.w700,
               color: AnkdharaColors.ink,
             ),
           ),
           cardTheme: const CardThemeData(
-            elevation: 0,
+            elevation: 2,
+            shadowColor: Color(0x33B8860B),
             margin: EdgeInsets.zero,
             color: Colors.white,
             surfaceTintColor: Colors.transparent,

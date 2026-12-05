@@ -80,7 +80,8 @@ class _NumberGuideScreenState extends State<NumberGuideScreen> {
                       child: Text(
                         '${p.number}',
                         style: const TextStyle(
-                          fontFamily: 'serif',
+                          fontFamily: 'Crimson',
+            fontFamilyFallback: const ['NotoDeva'],
                           fontSize: 30,
                           fontWeight: FontWeight.w700,
                           color: AnkdharaColors.gold,
