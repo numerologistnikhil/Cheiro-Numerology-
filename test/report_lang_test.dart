@@ -5,6 +5,7 @@ import '../lib/core/report_lang_es.dart';
 import '../lib/core/report_options.dart';
 import '../lib/core/report_pages.dart';
 import '../lib/core/story_report.dart';
+import '../lib/core/year_deep.dart';
 
 void main() {
   test('every row has one non-empty text for each language', () {
@@ -61,5 +62,17 @@ void main() {
     expect(r.code, 'fr');
     expect(const ReportOptions(hindi: true).code, 'hi');
     expect(const ReportOptions().code, 'en');
+  });
+
+  test('yearly deep texts have a Spanish version for every year', () {
+    ReportLang.code = 'es';
+    for (var py = 1; py <= 9; py++) {
+      final d = YearDeep.of(py)!;
+      for (final p in [d.story2, d.career, d.money, d.love, d.family, d.health, d.growth, ...d.quarters, ...d.dos, ...d.avoids, ...d.asks]) {
+        expect(ReportLang.pick(p.en) == p.en, isFalse, reason: p.en);
+      }
+    }
+    expect(ReportLang.pick(YearDeep.asksLabel.en), 'Pregúntate');
+    ReportLang.code = 'en';
   });
 }
