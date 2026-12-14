@@ -13,6 +13,7 @@ import 'business_screen.dart';
 import 'client_vault_screen.dart';
 import 'compatibility_screen.dart';
 import 'daily_lucky_screen.dart';
+import '../core/mandala.dart';
 import 'ank_rashifal_screen.dart';
 import 'mood_diary_screen.dart';
 import 'date_selection_screen.dart';
@@ -348,8 +349,16 @@ class _PremiumHomeState extends State<PremiumHome> {
           colors: [Color(0xFFFFF3CF), Color(0xFFFFFCF5)],
         ),
       ),
+      clipBehavior: Clip.hardEdge,
       padding: const EdgeInsets.fromLTRB(16, 8, 4, 6),
-      child: Column(
+      child: Stack(children: [
+        const Positioned(
+          right: -70,
+          top: -80,
+          child: IgnorePointer(
+              child: MandalaBackdrop(size: 230, opacity: 0.20)),
+        ),
+        Column(
         children: [
           Row(
             children: [
@@ -413,6 +422,7 @@ class _PremiumHomeState extends State<PremiumHome> {
           ),
         ],
       ),
+      ]),
     );
   }
 
@@ -478,6 +488,7 @@ class _PremiumHomeState extends State<PremiumHome> {
   Widget _hero(AppSettings s) {
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
@@ -489,7 +500,15 @@ class _PremiumHomeState extends State<PremiumHome> {
           BoxShadow(color: Color(0x26000000), blurRadius: 10, offset: Offset(0, 4)),
         ],
       ),
-      child: Material(
+      child: Stack(children: [
+        const Positioned(
+          right: -34,
+          top: -40,
+          child: IgnorePointer(
+              child: MandalaBackdrop(
+                  size: 140, color: Colors.white, opacity: 0.22)),
+        ),
+        Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
@@ -541,6 +560,7 @@ class _PremiumHomeState extends State<PremiumHome> {
           ),
         ),
       ),
+      ]),
     );
   }
 
@@ -561,14 +581,31 @@ class _PremiumHomeState extends State<PremiumHome> {
             child: Row(
               children: [
                 Container(
-                  width: 4,
+                  width: 34,
                   height: 34,
-                  decoration: BoxDecoration(
-                    color: _Gold.gold,
-                    borderRadius: BorderRadius.circular(2),
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [Color(0xFFE9C766), Color(0xFF9C7A22)],
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                          color: Color(0x33C9A24A),
+                          blurRadius: 6,
+                          offset: Offset(0, 2)),
+                    ],
                   ),
+                  child: Text('${index + 1}',
+                      style: const TextStyle(
+                          fontFamily: 'Crimson',
+                          fontSize: 19,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white)),
                 ),
-                const SizedBox(width: 10),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
