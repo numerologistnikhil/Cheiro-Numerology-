@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import '../core/app_settings.dart';
 import '../core/root_profiles.dart' show L;
 import '../core/streaks.dart';
+import '../core/user_profile.dart';
 import 'ai_numerologist_screen.dart';
 import 'angel_numbers_screen.dart';
 import 'badges_screen.dart';
@@ -312,16 +313,42 @@ class _PremiumHomeState extends State<PremiumHome> {
           children: [
             _header(s),
             Expanded(
-              child: ListView(
-                padding: const EdgeInsets.only(bottom: 28),
-                children: [
-                  const ProfileStrip(),
-                  const TodayMoodCard(),
-                  _hero(s),
-                  for (var i = 0; i < _steps.length; i++) _stepBlock(s, i),
-                  _inviteStrip(s),
-                ],
-              ),
+              child: Stack(children: [
+                ListView(
+                  padding: const EdgeInsets.only(top: 4, bottom: 28),
+                  children: [
+                    AnimatedBuilder(
+                      animation: UserProfile.instance,
+                      builder: (context, _) => UserProfile.instance.dob == null
+                          ? const SizedBox.shrink()
+                          : const ProfileStrip(),
+                    ),
+                    const TodayMoodCard(),
+                    _hero(s),
+                    for (var i = 0; i < _steps.length; i++) _stepBlock(s, i),
+                    _inviteStrip(s),
+                  ],
+                ),
+                const Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  child: IgnorePointer(
+                    child: SizedBox(
+                      height: 10,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [Color(0xFFFFFCF5), Color(0x00FFFCF5)],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ]),
             ),
           ],
         ),
@@ -350,13 +377,13 @@ class _PremiumHomeState extends State<PremiumHome> {
         ),
       ),
       clipBehavior: Clip.hardEdge,
-      padding: const EdgeInsets.fromLTRB(16, 8, 4, 6),
+      padding: const EdgeInsets.fromLTRB(16, 8, 4, 14),
       child: Stack(children: [
         const Positioned(
-          right: -70,
-          top: -80,
+          right: -46,
+          top: -52,
           child: IgnorePointer(
-              child: MandalaBackdrop(size: 230, opacity: 0.20)),
+              child: MandalaBackdrop(size: 190, opacity: 0.15)),
         ),
         Column(
         children: [
@@ -400,7 +427,7 @@ class _PremiumHomeState extends State<PremiumHome> {
                   border: Border.all(color: _Gold.goldLight, width: 1.2),
                   boxShadow: const [
                     BoxShadow(
-                        color: Color(0x14000000), blurRadius: 8, offset: Offset(0, 2)),
+                        color: Color(0x14000000), blurRadius: 6, offset: Offset(0, 1)),
                   ],
                 ),
                 child: Row(
@@ -630,22 +657,80 @@ class _PremiumHomeState extends State<PremiumHome> {
           // Keep the cards tidy even when the phone uses a very large font.
           MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.0,
-            child: GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: 0.80,
-              children: [for (final it in items) _featureCard(s, it)],
-            ),
+            child: _featureGrid(s, items),
           ),
         ],
       ),
     );
   }
 
-  Widget _featureCard(AppSettings s, _F it) {
+  /// Rows of three tiles; a last row with one or two tiles is shown as wide
+  /// tiles so no tile is left alone with an empty gap beside it.
+  Widget _featureGrid(AppSettings s, List<_F> items) {
+    final rows = <Widget>[];
+    var i = 0;
+    while (i < items.length) {
+      final left = items.length - i;
+      final int take;
+      if (left >= 5 || left == 3) {
+        take = 3;
+      } else if (left == 4 || left == 2) {
+        take = 2;
+      } else {
+        take = 1;
+      }
+      final wide = take < 3;
+      rows.add(Row(
+        children: [
+          for (var j = 0; j < take; j++) ...[
+            if (j > 0) const SizedBox(width: 10),
+            Expanded(
+              child: SizedBox(
+                height: wide ? 72 : 138,
+                child: _featureCard(s, items[i + j], wide: wide),
+              ),
+            ),
+          ],
+        ],
+      ));
+      i += take;
+      if (i < items.length) rows.add(const SizedBox(height: 10));
+    }
+    return Column(children: rows);
+  }
+
+  Widget _featureCard(AppSettings s, _F it, {bool wide = false}) {
+    final icon = Container(
+      width: wide ? 40 : 46,
+      height: wide ? 40 : 46,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(wide ? 13 : 15),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFF3CF), Color(0xFFE9C766)],
+        ),
+      ),
+      child: Icon(it.icon, color: _Gold.goldDark, size: wide ? 22 : 24),
+    );
+    final label = Text(
+      s.t(it.label),
+      maxLines: 2,
+      textAlign: wide ? TextAlign.start : TextAlign.center,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(
+          color: _Gold.ink,
+          fontWeight: FontWeight.w700,
+          fontSize: 12.5,
+          height: 1.15),
+    );
+    final sub = Text(
+      s.t(it.sub),
+      maxLines: wide ? 1 : 2,
+      textAlign: wide ? TextAlign.start : TextAlign.center,
+      overflow: TextOverflow.ellipsis,
+      style: const TextStyle(color: _Gold.soft, fontSize: 10.5, height: 1.2),
+    );
     return Material(
       color: Colors.white,
       elevation: 2,
@@ -655,49 +740,37 @@ class _PremiumHomeState extends State<PremiumHome> {
         borderRadius: BorderRadius.circular(18),
         onTap: () => _open(it.key),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(8, 12, 8, 8),
+          padding: wide
+              ? const EdgeInsets.fromLTRB(10, 8, 8, 8)
+              : const EdgeInsets.fromLTRB(8, 14, 8, 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: _Gold.goldLight, width: 1),
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFFFFF3CF), Color(0xFFE9C766)],
-                  ),
+          child: wide
+              ? Row(
+                  children: [
+                    icon,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [label, const SizedBox(height: 2), sub],
+                      ),
+                    ),
+                  ],
+                )
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    icon,
+                    const SizedBox(height: 8),
+                    label,
+                    const SizedBox(height: 2),
+                    sub,
+                  ],
                 ),
-                child: Icon(it.icon, color: _Gold.goldDark, size: 24),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                s.t(it.label),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                    color: _Gold.ink,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12.5,
-                    height: 1.15),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                s.t(it.sub),
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: _Gold.soft, fontSize: 10.5, height: 1.2),
-              ),
-            ],
-          ),
         ),
       ),
     );

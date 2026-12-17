@@ -11,6 +11,7 @@ import '../core/root_profiles.dart' show L;
 import '../core/user_profile.dart';
 import '../core/voice_answers.dart';
 import 'cheiro_timing_screen.dart';
+import 'profile_screen.dart';
 
 /// Home card: the mood of today and a plan for the coming week. It is about
 /// moods only, never about events. It needs the date of birth in the profile.
@@ -108,14 +109,22 @@ class _TodayMoodCardState extends State<TodayMoodCard> {
             s.t(const L(
                 'Pick your date of birth. You get your Mulank, Bhagyank and the mood of today. Free, and it stays on this phone.',
                 'अपनी जन्म तारीख़ चुनिए। आपको मूलांक, भाग्यांक और आज का मूड मिलेगा। मुफ़्त, और सिर्फ़ इसी फ़ोन में रहता है।')),
-            style: const TextStyle(fontSize: 13.5, height: 1.4),
+            style: const TextStyle(fontSize: 13, height: 1.4),
           ),
           const SizedBox(height: 10),
-          FilledButton.icon(
-            onPressed: () => _pickDob(context),
-            icon: const Icon(Icons.cake_outlined),
-            label: Text(s.t(const L('Pick my date of birth', 'मेरी जन्म तारीख़ चुनिए'))),
-          ),
+          Row(children: [
+            FilledButton.icon(
+              onPressed: () => _pickDob(context),
+              icon: const Icon(Icons.cake_outlined, size: 18),
+              label: Text(s.t(const L('Pick my date of birth', 'मेरी जन्म तारीख़ चुनिए'))),
+            ),
+            const Spacer(),
+            TextButton(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                  builder: (_) => const ProfileScreen())),
+              child: Text(s.t(const L('Add all details', 'पूरी जानकारी'))),
+            ),
+          ]),
         ],
       ),
     );

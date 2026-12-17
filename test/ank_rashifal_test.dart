@@ -12,5 +12,9 @@ void main() {
       }
     }
     expect(AnkRashifal.weekday.length, 7);
+    for (var r = 1; r <= 9; r++) {
+      expect(AnkRashifal.mulankNote[r]!.hi.isNotEmpty, isTrue);
+      expect(AnkRashifal.affirmation[r]!.en.isNotEmpty, isTrue);
+    }
   });
 }

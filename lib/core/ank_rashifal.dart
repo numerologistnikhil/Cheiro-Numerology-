@@ -103,4 +103,48 @@ class AnkRashifal {
     L('Saturday asks for patience and discipline. Slow work lasts longer.', 'शनिवार धैर्य और अनुशासन माँगता है। धीमा काम ज़्यादा टिकता है।'),
     L('Sunday favours confidence and rest. Spend time in the sun and with family.', 'रविवार आत्मविश्वास और आराम का दिन है। धूप में और परिवार के साथ समय बिताइए।'),
   ];
+
+  /// A line for each Mulank (1-9): what the day asks of that person.
+  static const Map<int, L> mulankNote = {
+    1: L('As a Mulank 1 person you lead by instinct. On any day, ask whether you are guiding or only pushing, and pick guiding.',
+        'मूलांक 1 के लोग सहज रूप से नेतृत्व करते हैं। किसी भी दिन ख़ुद से पूछिए कि आप राह दिखा रहे हैं या सिर्फ़ धकेल रहे हैं, और राह दिखाना चुनिए।'),
+    2: L('As a Mulank 2 person you read moods well. Use it to calm a situation today, and do not take on other people\'s feelings as your own.',
+        'मूलांक 2 के लोग मूड अच्छे से पढ़ लेते हैं। आज इसे माहौल शांत करने में लगाइए, और दूसरों की भावनाएँ अपनी मत बना लीजिए।'),
+    3: L('As a Mulank 3 person your words carry colour. Use them to encourage someone today, and finish one thing you start.',
+        'मूलांक 3 के लोगों के शब्दों में रंग होता है। आज इनसे किसी का हौसला बढ़ाइए, और जो शुरू करें उसमें से एक चीज़ पूरी कीजिए।'),
+    4: L('As a Mulank 4 person you are the steady builder. Today, notice one small thing that needs fixing, and fix it without complaint.',
+        'मूलांक 4 के लोग भरोसेमंद निर्माता होते हैं। आज एक छोटी चीज़ देखिए जो ठीक होनी है, और बिना शिकायत उसे ठीक कीजिए।'),
+    5: L('As a Mulank 5 person you love change and speed. Today, slow down for one decision and read the details before you say yes.',
+        'मूलांक 5 के लोग बदलाव और रफ़्तार पसंद करते हैं। आज एक फ़ैसले पर रुकिए और हाँ कहने से पहले ब्योरा पढ़िए।'),
+    6: L('As a Mulank 6 person you care for others naturally. Today, do one thing just for yourself and do not feel guilty about it.',
+        'मूलांक 6 के लोग स्वाभाविक रूप से दूसरों की परवाह करते हैं। आज एक काम सिर्फ़ अपने लिए कीजिए और उस पर दोषी मत महसूस कीजिए।'),
+    7: L('As a Mulank 7 person you think deeply and prefer quiet. Today, share one thought you usually keep to yourself with someone you trust.',
+        'मूलांक 7 के लोग गहराई से सोचते हैं और शांति पसंद करते हैं। आज एक ऐसा विचार किसी भरोसेमंद से बाँटिए जो आप अक्सर अपने तक रखते हैं।'),
+    8: L('As a Mulank 8 person you are built for responsibility. Today, hand over one task and notice that things still work.',
+        'मूलांक 8 के लोग ज़िम्मेदारी के लिए बने होते हैं। आज एक काम किसी को सौंपिए और देखिए कि फिर भी सब चलता है।'),
+    9: L('As a Mulank 9 person you give freely and feel deeply. Today, let go of one small irritation before it grows.',
+        'मूलांक 9 के लोग खुलकर देते हैं और गहराई से महसूस करते हैं। आज एक छोटी खीज को बढ़ने से पहले जाने दीजिए।'),
+  };
+
+  /// A short affirmation for each day number (1-9).
+  static const Map<int, L> affirmation = {
+    1: L('Thought for the day: I begin with courage and I keep my word.',
+        'आज का विचार: मैं हिम्मत से शुरुआत करता हूँ और अपनी बात निभाता हूँ।'),
+    2: L('Thought for the day: I listen first, and my calm helps others.',
+        'आज का विचार: मैं पहले सुनता हूँ, और मेरी शांति दूसरों की मदद करती है।'),
+    3: L('Thought for the day: My words are kind, clear and honest.',
+        'आज का विचार: मेरे शब्द दयालु, साफ़ और सच्चे हैं।'),
+    4: L('Thought for the day: Small steady steps build something that lasts.',
+        'आज का विचार: छोटे और स्थिर क़दम ऐसी चीज़ बनाते हैं जो टिकती है।'),
+    5: L('Thought for the day: I stay flexible and I choose with a clear mind.',
+        'आज का विचार: मैं लचीला रहता हूँ और साफ़ मन से चुनता हूँ।'),
+    6: L('Thought for the day: I care for others and I also care for myself.',
+        'आज का विचार: मैं दूसरों की परवाह करता हूँ और अपनी भी।'),
+    7: L('Thought for the day: In stillness I find my answers.',
+        'आज का विचार: शांति में मुझे अपने जवाब मिलते हैं।'),
+    8: L('Thought for the day: I use my strength with fairness and discipline.',
+        'आज का विचार: मैं अपनी ताक़त का इस्तेमाल न्याय और अनुशासन से करता हूँ।'),
+    9: L('Thought for the day: I finish what is ready to end and I let go with grace.',
+        'आज का विचार: जो ख़त्म होने को तैयार है उसे पूरा करता हूँ और शालीनता से छोड़ देता हूँ।'),
+  };
 }
