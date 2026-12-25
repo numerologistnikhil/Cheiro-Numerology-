@@ -1,1 +1,15 @@
 *.backup
+
+# Secrets and signing keys must never be committed (debug.keystore is the public test key and stays)
+*.jks
+*.keystore
+!debug.keystore
+key.properties
+.env
+.env.*
+*.base64.txt
+SECRETS-PRIVATE.txt
+ankdhara-keys/
+google-services.json
+GoogleService-Info.plist
+*.pem
